@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Diva — Accounting Student, Finance Enthusiast, and Future Auditor. Portfolio and journey." name="description"/>
+<meta content="#7C6CF3" name="theme-color"/>
+<meta content="light" name="color-scheme"/>
+<title>Diva — Accounting Student &amp; Future Auditor</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+ *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+ html{scroll-behavior:smooth}
+ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background-color:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background-color .5s ease,color .5s ease}
+ :root{--bg:#FFFDF8;--text:#222;--muted:#666;--primary:#7C6CF3;--secondary:#FFB5C2;--accent:#8EDFD5;--highlight:#FFE59D;--surface:#F7F7F7;--border:#ECECEC;--card-bg:#fff;--shadow:rgba(124,108,243,.08);--nav-bg:rgba(255,253,248,.85)}
+ @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}.blob,.star,.grain-overlay{display:none !important}}
+ .skip-link{position:absolute;top:-40px;left:0;background:var(--primary);color:#fff;padding:.5rem 1rem;z-index:10000;transition:top .2s}.skip-link:focus{top:0}
+ img{max-width:100%;display:block}a{color:var(--primary);text-decoration:none}
+ h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+ h1{font-size:clamp(3rem,6vw,5.5rem);font-weight:700}
+ h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:1.5rem}
+ h3{font-size:clamp(1.25rem,2vw,1.5rem);margin-bottom:.75rem}
+ p{margin-bottom:1rem;font-size:1.05rem}
+ .section-title{display:inline-block;position:relative;margin-bottom:3rem}
+ .section-title::after{content:'';position:absolute;left:0;bottom:-8px;width:100%;height:8px;background:linear-gradient(90deg,var(--secondary),var(--accent));border-radius:4px;opacity:.6;transform:rotate(-1deg);transition:transform .3s ease}.section-title:hover::after{transform:rotate(1deg) scaleX(1.05)}
+ .container{width:90%;max-width:1100px;margin-left:auto;margin-right:auto;position:relative;z-index:1}
+ .narrow{max-width:800px}section{position:relative;padding:5rem 0}
+ .blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;pointer-events:none;z-index:0;will-change:transform}
+ .blob-1{width:420px;height:420px;background:var(--primary);top:-120px;left:-100px;animation:float 12s ease-in-out infinite}
+ .blob-2{width:340px;height:340px;background:var(--secondary);bottom:10%;right:-80px;animation:float 14s ease-in-out infinite reverse}
+ .blob-3{width:280px;height:280px;background:var(--accent);top:45%;left:55%;animation:float 16s ease-in-out infinite}
+ .blob-4{width:200px;height:200px;background:var(--highlight);top:20%;left:40%;animation:float 10s ease-in-out infinite reverse}
+ @keyframes float{0%,100%{transform:translate(0,0)}33%{transform:translate(30px,-40px)}66%{transform:translate(-20px,20px)}}
+ .stars-container{position:fixed;inset:0;pointer-events:none;z-index:0}
+ .star{position:absolute;width:6px;height:6px;background:var(--highlight);border-radius:50%;animation:twinkle 3s ease-in-out infinite}
+ @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
+ .grain-overlay{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.04;mix-blend-mode:overlay}
+ /* Smart header / nav */
+ nav{
+ position:-webkit-sticky;position:sticky;top:0;z-index:100;
+   background:var(--nav-bg);
+   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+   border-bottom:1px solid transparent;
+   transform:translateY(0);
+   transition: transform 0.5s cubic-bezier(.25,.8,.25,1), padding .3s ease, border-color .3s ease, box-shadow .3s ease, background-color .4s ease;
+   padding:1.25rem 0;
+ }
+ nav.scrolled{
+   padding:.75rem 0;
+   border-bottom-color:var(--border);
+   box-shadow:0 4px 20px rgba(0,0,0,.04);
+ }
+ .nav-hidden{transform:translateY(-120%)}
+ .nav-inner{
+ display:flex;
+   flex-direction:column;
+   align-items:center;
+   gap:.35rem;
+ }
+ .logo{
+   font-family:'Space Grotesk',sans-serif;
+   font-weight:700;
+   font-size:clamp(1.15rem,2.2vw,1.6rem);
+   color:var(--text);
+   letter-spacing:-.03em;
+   text-decoration:none;
+   display:inline-flex;
+   align-items:center;
+ }
+ /* Pill nav */
+ .nav-links{
+   display:flex;
+   align-items:center;
+   justify-content:center;
+   gap:.3rem;
+   overflow-x:auto;
+   scrollbar-width:none;
+   -ms-overflow-style:none;
+   flex-wrap:wrap;
+ }
+ .nav-links::-webkit-scrollbar{display:none}
+ .nav-links a{
+   font-family:'Space Grotesk',sans-serif;
+   font-weight:500;
+   font-size:.88rem;
+   color:var(--text);
+   text-decoration:none;
+   padding:.35rem .9rem;
+   border-radius:999px;
+   white-space:nowrap;
+   transition:all .25s cubic-bezier(.25,.8,.25,1);
+   background:var(--surface);
+   border:1.5px solid var(--border);
+ }
+ .nav-links a:hover{
+   background:var(--primary);
+   color:#fff;
+   border-color:var(--primary);
+   transform:translateY(-2px);
+   box-shadow:0 4px 12px rgba(124,108,243,.25);
+ }
+ .nav-links a:active{transform:scale(.95)}
+ @media(max-width:767px){
+   nav{padding:.75rem 0}
+   .nav-inner{gap:.3rem}
+   .logo{font-size:1.15rem}
+   .nav-links{gap:.2rem;row-gap:.3rem;overflow-x:visible;padding-top:.15rem}
+   .nav-links a{font-size:.75rem;padding:.2rem .55rem}
+ }
+ .hero{padding-top:4rem;padding-bottom:6rem;min-height:90vh;display:flex;align-items:center}
+ .hero-grid{display:grid;grid-template-columns:1fr;gap:3rem;align-items:center}
+ @media(min-width:768px){.hero-grid{grid-template-columns:1fr 1.2fr}}
+ .hero-content h1{margin-bottom:1rem}.hero-subtitles{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+ .subtitle-pill{display:inline-block;padding:.4rem 1rem;border-radius:999px;background:var(--secondary);color:var(--text);font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:.95rem;box-shadow:0 2px 8px rgba(255,181,194,.25);transition:transform .2s ease}.subtitle-pill:nth-child(2){background:var(--accent);box-shadow:0 2px 8px rgba(142,223,213,.25)}.subtitle-pill:nth-child(3){background:var(--highlight);box-shadow:0 2px 8px rgba(255,229,157,.25)}.subtitle-pill:hover{transform:translateY(-3px) rotate(-1deg)}
+ .hero-bio{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:2rem;line-height:1.7}
+ .btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.75rem;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:#fff;background:var(--primary);border:none;border-radius:999px;cursor:pointer;box-shadow:0 4px 16px rgba(124,108,243,.3);transition:all .25s cubic-bezier(.25,.8,.25,1)}.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 8px 24px rgba(124,108,243,.4)}.btn-primary:active{transform:scale(.97)}
+ .contact-reveal{max-height:0;opacity:0;overflow:hidden;transition:max-height .5s cubic-bezier(.25,.8,.25,1),opacity .4s ease,margin-top .4s ease;margin-top:0}.contact-reveal.revealed{max-height:400px;opacity:1;margin-top:1.5rem}
+ .contact-grid{display:flex;flex-wrap:wrap;gap:.75rem}.contact-chip{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.2rem;background:var(--card-bg);border:1.5px solid var(--border);border-radius:999px;font-size:.9rem;font-weight:500;color:var(--text);transition:all .2s ease}.contact-chip:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}.contact-chip-primary{background:var(--primary);color:#fff;border-color:var(--primary)}.contact-chip-primary:hover{background:var(--text);border-color:var(--text)}
+ .hero-visual{display:flex;justify-content:center;align-items:flex-end;position:relative}
+ .hero-photo{max-height:none;width:100%;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 25px 40px rgba(0,0,0,.12));transition:transform .45s cubic-bezier(.25,.8,.25,1);transform-origin:center bottom}
+ .hero-photo:hover{transform:scale(1.03) translateY(-6px)}
+ .timeline-section{position:relative}.timeline{position:relative;max-width:800px;margin:0 auto;padding-left:70px}@media(min-width:768px){.timeline{padding-left:90px}}
+ .timeline::before{content:'';position:absolute;left:28px;top:8px;bottom:8px;width:4px;background:linear-gradient(to bottom,var(--primary),var(--accent),var(--secondary),var(--highlight));border-radius:4px;box-shadow:0 0 20px rgba(124,108,243,.18)}@media(min-width:768px){.timeline::before{left:34px}}
+ .timeline-item{position:relative;margin-bottom:3rem}@media(min-width:768px){.timeline-item{margin-bottom:4rem}}.timeline-item:last-child{margin-bottom:0}
+ .timeline-node{position:absolute;left:-52px;top:4px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;line-height:1;box-shadow:0 6px 20px rgba(124,108,243,.35);border:4px solid var(--bg);z-index:2;transition:transform .3s ease,box-shadow .3s ease}@media(min-width:768px){.timeline-node{left:-66px;width:64px;height:64px;font-size:1.75rem}}.timeline-item:hover .timeline-node{transform:scale(1.15) rotate(-5deg);box-shadow:0 8px 28px rgba(124,108,243,.45)}
+ .timeline-card{background:var(--card-bg);border:2px solid var(--border);border-radius:28px;padding:1.75rem;box-shadow:0 10px 36px rgba(0,0,0,.04);transition:all .35s cubic-bezier(.25,.8,.25,1);position:relative;overflow:hidden}@media(min-width:768px){.timeline-card{padding:2.25rem}}.timeline-card::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;background:var(--secondary);opacity:.12;filter:blur(40px);pointer-events:none}.timeline-card:hover{transform:translateY(-5px) translateX(6px);border-color:var(--primary);box-shadow:0 24px 48px -12px var(--shadow)}
+ .timeline-date{display:inline-block;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.8rem;color:#fff;background:linear-gradient(135deg,var(--primary),var(--accent));padding:.35rem 1rem;border-radius:999px;margin-bottom:.75rem;letter-spacing:.03em;box-shadow:0 4px 12px rgba(124,108,243,.2)}.timeline-role{font-size:clamp(1.2rem,2.5vw,1.45rem);margin-bottom:.35rem;color:var(--text)}.timeline-org{display:inline-flex;align-items:center;gap:.4rem;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9rem;color:var(--primary);background:rgba(124,108,243,.08);padding:.35rem 1rem;border-radius:999px;margin-bottom:1rem;border:1.5px solid rgba(124,108,243,.15);transition:all .2s ease}.timeline-card:hover .timeline-org{background:rgba(124,108,243,.12);border-color:rgba(124,108,243,.25)}.timeline-card p{color:var(--muted);line-height:1.75;font-size:1.05rem;margin-bottom:0}
+ .grid{display:grid;gap:1.5rem}.grid-2{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr}@media(min-width:640px){.grid-2{grid-template-columns:repeat(2,1fr)}}@media(min-width:768px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+ .card{background:var(--card-bg);border:1.5px solid var(--border);border-radius:28px;padding:2rem;transition:all .3s cubic-bezier(.25,.8,.25,1);position:relative;overflow:hidden}.card:hover{transform:translateY(-6px) rotate(.5deg);border-color:var(--primary);box-shadow:0 24px 48px -12px var(--shadow)}
+ .project-card{display:flex;flex-direction:column;gap:1rem}.card-badge{align-self:flex-start;display:inline-block;padding:.35rem .9rem;border-radius:999px;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem}
+ .btn-details{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.5rem;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9rem;color:#fff;background:linear-gradient(135deg,var(--primary),var(--accent));border:none;border-radius:999px;cursor:pointer;box-shadow:0 4px 16px rgba(124,108,243,.3);margin-top:auto;align-self:flex-start;transition:transform .25s ease,box-shadow .25s ease;animation:pulse-glow 2.5s ease-in-out infinite}.btn-details:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 8px 28px rgba(124,108,243,.45);animation:none}.btn-details:active{transform:scale(.96)}@keyframes pulse-glow{0%,100%{box-shadow:0 4px 16px rgba(124,108,243,.3);transform:scale(1)}50%{box-shadow:0 6px 24px rgba(142,223,213,.35);transform:scale(1.03)}}
+ /* Video thumbnail overlay */
+ .video-thumb{position:relative;border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.06);transition:box-shadow .4s cubic-bezier(.25,.8,.25,1)}
+ .video-thumb:hover{box-shadow:0 12px 32px rgba(0,0,0,.12)}
+ .video-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.25,.8,.25,1)}
+ .video-thumb:hover img{transform:scale(1.06)}
+ .play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:all .35s ease}
+ .play-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.55rem 1.15rem;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:999px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.82rem;color:var(--primary);box-shadow:0 4px 16px rgba(0,0,0,.12);border:1.5px solid rgba(255,255,255,.6);transition:all .35s cubic-bezier(.25,.8,.25,1);transform:translateY(0)}
+ .play-btn::before{content:'▶';font-size:.65rem}
+ .video-thumb:hover .play-btn{background:var(--primary);color:#fff;transform:scale(1.1) translateY(-3px);box-shadow:0 6px 20px rgba(124,108,243,.35)}
+ .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:400;display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .35s ease}.modal-overlay.open{opacity:1;pointer-events:auto}.modal-content{background:var(--card-bg);border:1.5px solid var(--border);border-radius:32px;max-width:820px;width:100%;max-height:90vh;overflow-y:auto;padding:2.5rem;position:relative;transform:translateY(20px) scale(.98);transition:transform .4s cubic-bezier(.25,.8,.25,1);box-shadow:0 40px 80px -20px rgba(0,0,0,.25)}.modal-overlay.open .modal-content{transform:translateY(0) scale(1)}.modal-close{position:absolute;top:1.25rem;right:1.25rem;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border);background:var(--surface);font-size:1.25rem;color:var(--text);line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s ease;z-index:2}.modal-close:hover{background:var(--secondary);border-color:var(--secondary);transform:rotate(90deg)}.modal-badge{display:inline-block;padding:.35rem .9rem;border-radius:999px;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1rem}.modal-gallery{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-top:1.5rem}@media(min-width:640px){.modal-gallery{grid-template-columns:repeat(2,1fr)}}.modal-gallery img{width:100%;border-radius:20px;border:1px solid var(--border);object-fit:cover;transition:transform .3s ease,box-shadow .3s ease}.modal-gallery img:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 12px 24px var(--shadow)}.modal-gallery img:only-child{max-width:720px;margin:0 auto;display:block}
+ .writing-card,.talk-card{text-align:center}.coming-soon{font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:600;color:var(--muted);background:var(--surface);display:inline-block;padding:.4rem 1rem;border-radius:999px;margin-top:.5rem}
+ .certs-grid{display:grid;grid-template-columns:1fr;gap:1.5rem}@media(min-width:640px){.certs-grid{grid-template-columns:repeat(2,1fr)}}@media(min-width:1024px){.certs-grid{grid-template-columns:repeat(3,1fr)}}.cert-card{display:flex;flex-direction:column;align-items:flex-start;padding:2rem 2.25rem;background:var(--card-bg);border:2px solid var(--border);border-radius:24px;font-family:'Space Grotesk',sans-serif;transition:all .4s cubic-bezier(.25,.8,.25,1);position:relative;overflow:hidden;text-decoration:none;color:inherit;min-height:160px}.cert-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--primary),var(--accent),var(--secondary));opacity:.85;border-radius:24px 24px 0 0}.cert-card::after{content:'↗';position:absolute;top:1.15rem;right:1.15rem;width:34px;height:34px;border-radius:50%;background:var(--surface);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--primary);transition:all .35s ease;box-shadow:0 2px 8px rgba(0,0,0,.06)}.cert-card:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--primary);box-shadow:0 28px 56px -12px var(--shadow);background:var(--card-bg)}.cert-card:hover::after{background:var(--primary);color:#fff;border-color:var(--primary);transform:scale(1.15) rotate(45deg);box-shadow:0 6px 20px rgba(124,108,243,.35)}.cert-card h3{font-size:1.2rem;font-weight:700;margin-bottom:auto;line-height:1.35;color:var(--text);padding-right:2rem}.cert-card .cert-issuer{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem 1.1rem;border-radius:999px;background:rgba(124,108,243,.08);border:1.5px solid rgba(124,108,243,.15);color:var(--primary);font-size:.82rem;font-weight:600;margin-top:1.25rem;transition:all .3s ease}.cert-card:hover .cert-issuer{background:rgba(124,108,243,.18);border-color:rgba(124,108,243,.3);transform:translateY(-2px)}.cert-card .cert-issuer::before{content:'🏅';font-size:.8rem}
+ .skills-cloud{display:flex;flex-wrap:wrap;gap:.75rem}.skill-pill{display:inline-flex;align-items:center;padding:.6rem 1.25rem;border-radius:999px;background:var(--surface);border:1.5px solid var(--border);font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:.95rem;color:var(--text);transition:all .25s cubic-bezier(.25,.8,.25,1);cursor:default}.skill-pill:nth-child(3n+1):hover{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 8px 20px rgba(124,108,243,.3);transform:translateY(-3px) scale(1.05)}.skill-pill:nth-child(3n+2):hover{background:var(--secondary);color:var(--text);border-color:var(--secondary);box-shadow:0 8px 20px rgba(255,181,194,.35);transform:translateY(-3px) scale(1.05)}.skill-pill:nth-child(3n):hover{background:var(--accent);color:var(--text);border-color:var(--accent);box-shadow:0 8px 20px rgba(142,223,213,.35);transform:translateY(-3px) scale(1.05)}
+ .exp-card{text-align:center}.exp-icon{font-size:2.5rem;line-height:1;margin-bottom:.75rem;display:inline-block;transition:transform .3s ease}.exp-card:hover .exp-icon{transform:scale(1.2) rotate(-5deg)}.exp-card h3{margin-bottom:.5rem;font-size:1.15rem}.exp-card p{font-size:.95rem;color:var(--muted);margin-bottom:0;line-height:1.7}
+ .contact-section-big{padding-bottom:6rem}.contact-card{background:linear-gradient(135deg,rgba(124,108,243,.08),rgba(142,223,213,.08));border:1.5px solid var(--border);border-radius:40px;padding:4rem 2rem;text-align:center;position:relative;overflow:hidden}.contact-card::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:200px;height:200px;background:var(--secondary);opacity:.15;filter:blur(60px);border-radius:50%}.contact-card h2{position:relative;z-index:1;margin-bottom:.75rem}.contact-card>p{color:var(--muted);max-width:500px;margin-left:auto;margin-right:auto;margin-bottom:2rem;position:relative;z-index:1}.contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;position:relative;z-index:1}.btn-secondary{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.75rem;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--text);background:var(--card-bg);border:1.5px solid var(--border);border-radius:999px;transition:all .25s ease}.btn-secondary:hover{background:var(--surface);border-color:var(--primary);transform:translateY(-3px);box-shadow:0 8px 20px var(--shadow)}.btn-secondary:active{transform:scale(.97)}
+ footer{text-align:center;padding:3rem 1rem;font-size:.9rem;color:var(--muted);border-top:1px solid var(--border)}
+ .animate-on-scroll{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.25,.8,.25,1)}.animate-on-scroll.visible{opacity:1;transform:translateY(0)}.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}.stagger-5{transition-delay:.5s}.stagger-6{transition-delay:.6s}
+ @media (max-width:767px){.hero{padding-top:2rem;padding-bottom:3rem;min-height:auto}.hero-grid{gap:2rem}section{padding:3rem 0}.card,.timeline-card{padding:1.5rem}.modal-content{padding:1.5rem;border-radius:24px}.timeline{padding-left:55px}.timeline-node{left:-44px;width:44px;height:44px;font-size:1.25rem}.timeline::before{left:18px}.timeline-item{margin-bottom:2rem}.cert-card{padding:1.5rem;min-height:auto}.contact-card{padding:2.5rem 1.25rem}.skills-cloud{gap:.5rem}.skill-pill{padding:.45rem .9rem;font-size:.85rem}.contact-actions{gap:.75rem}.btn-primary,.btn-secondary{padding:.75rem 1.25rem;font-size:.9rem}.btn-details{padding:.55rem 1.25rem;font-size:.85rem}.modal-gallery{gap:.75rem}.modal-gallery img{border-radius:12px}}
+ @media print{nav,.blob,.star,.grain-overlay,.modal-overlay,.contact-reveal{display:none !important}body{background:#fff !important;color:#000 !important}.card,.project-card,.contact-card,.timeline-card{border:1px solid #ccc !important;box-shadow:none !important;break-inside:avoid;page-break-inside:avoid}a{text-decoration:underline;color:#000 !important}a[href]::after{content:' (' attr(href) ')';font-size:.8em;opacity:.7}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#hero">Skip to main content</a>
+<div aria-hidden="true" class="blob blob-1"></div>
+<div aria-hidden="true" class="blob blob-2"></div>
+<div aria-hidden="true" class="blob blob-3"></div>
+<div aria-hidden="true" class="blob blob-4"></div>
+<div aria-hidden="true" class="stars-container">
+<div class="star" style="top:12%;left:15%;animation-delay:0s;"></div>
+<div class="star" style="top:25%;left:85%;animation-delay:0.7s;"></div>
+<div class="star" style="top:55%;left:10%;animation-delay:1.2s;"></div>
+<div class="star" style="top:75%;left:70%;animation-delay:0.4s;"></div>
+<div class="star" style="top:40%;left:50%;animation-delay:1.8s;"></div>
+<div class="star" style="top:88%;left:30%;animation-delay:2.1s;"></div>
+<div class="star" style="top:18%;left:60%;animation-delay:0.9s;"></div>
+<div class="star" style="top:65%;left:90%;animation-delay:1.5s;"></div>
+</div>
+<div aria-hidden="true" class="grain-overlay">
+<svg height="100%" width="100%"><filter id="noiseFilter"><feturbulence basefrequency="0.8" numoctaves="3" stitchtiles="stitch" type="fractalNoise"></feturbulence></filter><rect filter="url(#noiseFilter)" height="100%" opacity="0.5" width="100%"></rect></svg>
+</div>
+<nav aria-label="Main" id="mainNav" role="navigation">
+<div class="container nav-inner">
+<a aria-label="Diva Erinadya Putri Home" class="logo" href="#hero">Diva Erinadya Putri</a>
+<div class="nav-links">
+<a href="#timeline">Journey</a>
+<a href="#projects">Projects</a>
+<a href="#writing">Writing</a>
+<a href="#talks">Talks</a>
+<a href="#certifications">Certs</a>
+<a href="#skills">Skills</a>
+<a href="#experience">Exp</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</nav>
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+<div class="container hero-grid">
+<div class="hero-content">
+<h1>Hi, I'm Diva 👋</h1>
+<div class="hero-subtitles">
+<span class="subtitle-pill">Accounting Student</span>
+<span class="subtitle-pill">Finance Enthusiast</span>
+<span class="subtitle-pill">Future Auditor</span>
+</div>
+<p class="hero-bio">An accounting student at Universitas Pembangunan Nasional "Veteran" Yogyakarta with hands-on experience in financial management, operational auditing, and student organization leadership. Passionate about translating complex financial data into clear insights and driving accountability through meticulous internal controls.</p>
+<button aria-controls="contactDetails" aria-expanded="false" class="btn-primary" id="revealBtn"><span>✨ Click to Reveal Contact</span></button>
+<div class="contact-reveal" id="contactDetails">
+<div class="contact-grid">
+<a class="contact-chip" href="mailto:divaerinadya@gmail.com">📧 divaerinadya@gmail.com</a>
+<a class="contact-chip" href="https://wa.me/6285817741715" rel="noopener" target="_blank">📱 0858-1774-1715</a>
+<span class="contact-chip">📍 Yogyakarta, Indonesia</span>
+<a class="contact-chip" href="https://id.linkedin.com/in/diva-erinadya-putri-295ab4385" rel="noopener" target="_blank">💼 LinkedIn</a>
+<a class="contact-chip contact-chip-primary" href="https://drive.google.com/drive/folders/1OT3UWC4q5fnldY5uJBi2kv8aDlPfnU99" rel="noopener" target="_blank">📄 Download Resume</a>
+</div>
+</div>
+</div>
+<div class="hero-visual">
+<img alt="Diva's profile picture" class="hero-photo" src="fotodiva.png"/>
+</div>
+</div>
+</section>
+<!-- ===== TIMELINE ===== -->
+<section class="timeline-section" id="timeline">
+<div class="container">
+<h2 class="section-title animate-on-scroll">Journey</h2>
+<div class="timeline">
+<div class="timeline-item animate-on-scroll stagger-1">
+<div aria-hidden="true" class="timeline-node">🎓</div>
+<div class="timeline-card">
+<span class="timeline-date">2023 – Present</span>
+<h3 class="timeline-role">Bachelor of Accounting</h3>
+<span class="timeline-org">Universitas Pembangunan Nasional "Veteran" Yogyakarta</span>
+<p>Building a strong academic foundation in financial accounting, managerial accounting, auditing, taxation, and business law. Active in student organizations to bridge theory with real-world practice.</p>
+</div>
+</div>
+<div class="timeline-item animate-on-scroll stagger-2">
+<div aria-hidden="true" class="timeline-node">💰</div>
+<div class="timeline-card">
+<span class="timeline-date">2024</span>
+<h3 class="timeline-role">Treasurer</h3>
+<span class="timeline-org">VIRAL HIMASI</span>
+<p>Oversaw the full financial cycle for faculty events including budgeting, transaction recording, and sponsorship coordination. Produced timely financial reports and ensured transparent fund allocation for all organizational activities.</p>
+</div>
+</div>
+<div class="timeline-item animate-on-scroll stagger-3">
+<div aria-hidden="true" class="timeline-node">🤝</div>
+<div class="timeline-card">
+<span class="timeline-date">2024</span>
+<h3 class="timeline-role">Sponsorship Staff</h3>
+<span class="timeline-org">Veterrunners BEM KM</span>
+<p>Managed external partnership outreach and maintained sponsor relationships. Coordinated proposal development and fulfilled sponsor deliverables to secure funding for major campus programs.</p>
+</div>
+</div>
+<div class="timeline-item animate-on-scroll stagger-4">
+<div aria-hidden="true" class="timeline-node">🔍</div>
+<div class="timeline-card">
+<span class="timeline-date">2025</span>
+<h3 class="timeline-role">Internal Audit Project</h3>
+<span class="timeline-org">Operational Audit</span>
+<p>Conducted a comprehensive operational audit, evaluating internal controls, risk management processes, and compliance with organizational policies. Delivered actionable recommendations to improve operational efficiency and strengthen governance frameworks.</p>
+</div>
+</div>
+<div class="timeline-item animate-on-scroll stagger-5">
+<div aria-hidden="true" class="timeline-node">🎨</div>
+<div class="timeline-card">
+<span class="timeline-date">2025 – Present</span>
+<h3 class="timeline-role">Vice Head of Media &amp; Information Division</h3>
+<span class="timeline-org">HIPMI PT UPNVYK</span>
+<p>Leading media strategy and information dissemination for the organization. Managing digital presence, content creation, and internal communications to support entrepreneurial programs and member engagement across all channels.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ===== PROJECTS ===== -->
+<section id="projects">
+<div class="container">
+<h2 class="section-title animate-on-scroll">Featured Projects</h2>
+<div class="grid grid-2">
+<article class="card project-card animate-on-scroll stagger-1">
+<span class="card-badge" style="background:var(--primary);color:#fff;">Case Study</span>
+<h3>Audit Tools and Linked Archived System</h3>
+<p>A comprehensive client acceptance and risk assessment project using ATLAS, an Excel-based audit tool. The engagement begins with a thorough background investigation to determine whether a prospective client is acceptable. This is followed by a detailed analysis of the client’s business risks and financial condition. The entire procedure was executed on a realistic company case provided by the lecturer, combining academic concepts with practical audit scenarios.</p>
+<button aria-haspopup="dialog" class="btn-details" onclick="openModal('modal-atlas')">📂 View Documentation</button>
+</article>
+<article class="card project-card animate-on-scroll stagger-2">
+<span class="card-badge" style="background:var(--accent);color:var(--text);">Field Audit</span>
+<h3>Internal Audit at Ramen Ginsoba Yogyakarta</h3>
+<p>An operational internal audit at Ramen Ginsoba Yogyakarta that analyzed the organization’s overall condition. The review covered equipment and raw material availability, workplace safety compliance, standard operating procedure adherence, and interpersonal or inter-divisional relations. A major finding revealed non-compliance with occupational health and safety (K3) standards, evidenced by the absence of fire extinguishers (APAR). This safety gap had previously resulted in an actual fire incident at the premises.</p>
+<button aria-haspopup="dialog" class="btn-details" onclick="openModal('modal-ginsoba')">📂 View Documentation</button>
+</article>
+<article class="card project-card animate-on-scroll stagger-3">
+<span class="card-badge" style="background:var(--primary);color:#fff;">Data Analytics</span>
+<h3>ACL Audit: Transaction Risk Analysis</h3>
+<p>Analyzed transaction data using ACL 9 to identify duplicate payments, distinguish internal vs. external transactions, and flag recording risks through automated filtering and validation procedures.</p>
+<button aria-haspopup="dialog" class="btn-details" onclick="openModal('modal-acl')">📂 View Documentation</button>
+</article>
+<article class="card project-card animate-on-scroll stagger-4">
+<span class="card-badge" style="background:var(--highlight);color:var(--text);">Community Coordinator</span>
+<h3>KKN Village Coordinator — Investment Literacy</h3>
+<p>Led KKN Group 84.159 as village student coordinator at UPN "Veteran" Yogyakarta, introducing early investment literacy programs to empower the local community.</p>
+<button aria-haspopup="dialog" class="btn-details" onclick="openModal('modal-kkn')">📂 View Documentation</button>
+</article>
+</div>
+</div>
+</section>
+<!-- ===== MODALS ===== -->
+<div aria-labelledby="modal-atlas-title" aria-modal="true" class="modal-overlay" id="modal-atlas" role="dialog">
+<div class="modal-content">
+<button aria-label="Close modal" class="modal-close" onclick="closeModal('modal-atlas')">✕</button>
+<span class="modal-badge" style="background:var(--primary);color:#fff;">Case Study</span>
+<h3 id="modal-atlas-title">Audit Tools and Linked Archived System</h3>
+<p>A comprehensive client acceptance and risk assessment project using ATLAS, an Excel-based audit tool. The engagement begins with a thorough background investigation to determine whether a prospective client is acceptable. This is followed by a detailed analysis of the client's business risks and financial condition. The entire procedure was executed on a realistic company case provided by the lecturer, combining academic concepts with practical audit scenarios.</p>
+<p style="margin-top:.5rem;"><a href="https://drive.google.com/drive/folders/1k8TQOs5ALxnlWJeCtqWvoYbO8WOAby_q" rel="noopener" style="font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:4px;" target="_blank">📂 View Full ATLAS Report →</a></p>
+<div class="modal-gallery"><img alt="ATLAS Excel documentation" loading="lazy" src="atlas1.jpg"/></div>
+</div>
+</div>
+<div aria-labelledby="modal-ginsoba-title" aria-modal="true" class="modal-overlay" id="modal-ginsoba" role="dialog">
+<div class="modal-content">
+<button aria-label="Close modal" class="modal-close" onclick="closeModal('modal-ginsoba')">✕</button>
+<span class="modal-badge" style="background:var(--accent);color:var(--text);">Field Audit</span>
+<h3 id="modal-ginsoba-title">Internal Audit at Ramen Ginsoba Yogyakarta</h3>
+<p>An operational internal audit at Ramen Ginsoba Yogyakarta that analyzed the organization’s overall condition. The review covered equipment and raw material availability, workplace safety compliance, standard operating procedure adherence, and interpersonal or inter-divisional relations. A major finding revealed non-compliance with occupational health and safety (K3) standards, evidenced by the absence of fire extinguishers (APAR). This safety gap had previously resulted in an actual fire incident at the premises.</p>
+<p style="margin-top:.5rem;"><a href="https://www.instagram.com/ginsoba.yk/?hl=en" rel="noopener" style="font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:4px;" target="_blank">📍 Check out Ginsoba YK on Instagram →</a></p>
+<p style="margin-top:.5rem;"><a href="https://drive.google.com/drive/folders/1ftLVvihW3GSVA19pxBIUaABVMN6W89Zk" rel="noopener" style="font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:4px;" target="_blank">📂 View Full Audit Report →</a></p>
+<div class="modal-gallery">
+<img alt="Internal audit documentation photo 1" loading="lazy" src="auditin1.jpg"/>
+<img alt="Internal audit documentation photo 2" loading="lazy" src="auditin2.jpg"/>
+</div>
+</div>
+</div>
+<!-- ===== MODAL KKN ===== -->
+<div aria-labelledby="modal-kkn-title" aria-modal="true" class="modal-overlay" id="modal-kkn" role="dialog">
+<div class="modal-content">
+<button aria-label="Close modal" class="modal-close" onclick="closeModal('modal-kkn')">✕</button>
+<span class="modal-badge" style="background:var(--highlight);color:var(--text);">Community Coordinator</span>
+<h3 id="modal-kkn-title">KKN Village Coordinator — Investment Literacy</h3>
+<p>Led KKN Group 84.159 as village student coordinator at UPN "Veteran" Yogyakarta, introducing early investment literacy programs to empower the local community.</p>
+<div class="modal-gallery">
+<img alt="KKN group photo 1" loading="lazy" src="kkn1.jpeg" style="width:100%;border-radius:20px;border:1px solid var(--border);display:block;height:auto;"/>
+<img alt="KKN group photo 2" loading="lazy" src="kkn2.jpeg" style="width:100%;border-radius:20px;border:1px solid var(--border);display:block;height:auto;"/>
+<img alt="KKN teaching session 1" loading="lazy" src="kkn3.PNG" style="width:100%;border-radius:20px;border:1px solid var(--border);display:block;height:auto;"/>
+<img alt="KKN teaching session 2" loading="lazy" src="kkn4.PNG" style="width:100%;border-radius:20px;border:1px solid var(--border);display:block;height:auto;"/>
+</div>
+</div>
+</div>
+<!-- ===== MODAL ACL ===== -->
+<div aria-labelledby="modal-acl-title" aria-modal="true" class="modal-overlay" id="modal-acl" role="dialog">
+<div class="modal-content">
+<button aria-label="Close modal" class="modal-close" onclick="closeModal('modal-acl')">✕</button>
+<span class="modal-badge" style="background:var(--primary);color:#fff;">Data Analytics</span>
+<h3 id="modal-acl-title">ACL Audit: Transaction Risk Analysis</h3>
+<p>Analyzed transaction data using ACL 9 to identify duplicate payments, distinguish internal vs. external transactions, and flag recording risks through automated filtering and validation procedures.</p>
+<p style="margin-top:.5rem;"><a href="https://drive.google.com/drive/folders/1aTqvCJaqqvfAaEM2KOGl-DynclAiS9Ox" rel="noopener" style="font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:4px;" target="_blank">📂 View Full ACL Report →</a></p>
+</div>
+</div>
+<!-- ===== WRITING ===== -->
+<section id="writing">
+<div class="container">
+<h2 class="section-title animate-on-scroll">Featured Writing</h2>
+<div class="grid grid-2">
+<article class="card project-card animate-on-scroll stagger-1">
+<span class="card-badge" style="background:#1E7B74;color:#fff;">Scribd</span>
+<img alt="Research Methodology Cover" src="metopen.png" style="width:100%;border-radius:20px;border:1px solid var(--border);margin-bottom:1rem;box-shadow:0 4px 12px rgba(0,0,0,.06);display:block;"/>
+<h3>Research Methodology</h3>
+<p>A research methodology assignment covering approaches, design, and data collection techniques within the context of audit and assurance services.</p>
+<a class="btn-details" href="https://www.scribd.com/document/1061850686/142230019-Diva-Erinadya-Metopen-Tema-Audit" rel="noopener" target="_blank">📖 Read on Scribd</a>
+</article>
+<article class="card project-card animate-on-scroll stagger-2">
+<span class="card-badge" style="background:#1E7B74;color:#fff;">Scribd</span>
+<img alt="ESG Field Study Cover" src="esg.png" style="width:100%;border-radius:20px;border:1px solid var(--border);margin-bottom:1rem;box-shadow:0 4px 12px rgba(0,0,0,.06);display:block;"/>
+<h3>ESG Role in Corporate Value Creation</h3>
+<p>A Field Study report analyzing ESG implementation based on POJK No. 51/POJK.03/2017 at PT Industri Jamu dan Farmasi Sido Muncul Tbk.</p>
+<a class="btn-details" href="https://www.scribd.com/document/1061853136/142230019-DIva-Erinadya-Sido-Muncul-KL" rel="noopener" target="_blank">📖 Read on Scribd</a>
+</article>
+</div>
+</div>
+</section>
+<!-- ===== TALKS ===== -->
+<section id="talks">
+<div class="container"><h2 class="section-title animate-on-scroll">Featured Talks</h2><div class="grid grid-2"><article class="card project-card">
+<span class="card-badge" style="background:var(--primary);color:#fff;">Forensic Accounting</span>
+<div class="video-thumb" onclick="openVideo('X1D6he8e9SM')">
+  <img loading="lazy" onerror="this.src='https://img.youtube.com/vi/X1D6he8e9SM/hqdefault.jpg'" src="https://img.youtube.com/vi/X1D6he8e9SM/maxresdefault.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;"/>
+  <div class="play-overlay"><span class="play-btn">Play Video</span></div>
+</div>
+<h3>The Dixon Municipal Fraud</h3><p>A forensic breakdown of the fraud scheme and internal control failures in Dixon, Illinois. • 2026</p></article><article class="card project-card">
+<span class="card-badge" style="background:var(--primary);color:#fff;">Banking Risk</span>
+<div class="video-thumb" onclick="openVideo('PqdMQbHvXKk')">
+  <img loading="lazy" onerror="this.src='https://img.youtube.com/vi/PqdMQbHvXKk/hqdefault.jpg'" src="https://img.youtube.com/vi/PqdMQbHvXKk/maxresdefault.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;"/>
+  <div class="play-overlay"><span class="play-btn">Play Video</span></div>
+</div>
+<h3>Credit Risk Management at BRI</h3><p>Analyzing BRI's credit risk strategy through financial disclosures and performance metrics. • 2026</p></article><article class="card project-card">
+<span class="card-badge" style="background:var(--primary);color:#fff;">Banking</span>
+<div class="video-thumb" onclick="openVideo('AA2uFYFSrJY')">
+  <img loading="lazy" onerror="this.src='https://img.youtube.com/vi/AA2uFYFSrJY/hqdefault.jpg'" src="https://img.youtube.com/vi/AA2uFYFSrJY/maxresdefault.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;"/>
+  <div class="play-overlay"><span class="play-btn">Play Video</span></div>
+</div>
+<h3>Integrated Banking &amp; Risk Analysis at BRI</h3><p>A 360° look at BRI's financial performance, commitments, contingencies, and risk strategies. • 2026</p></article><article class="card project-card">
+<span class="card-badge" style="background:var(--primary);color:#fff;">Forensic Accounting</span>
+<div class="video-thumb" onclick="openVideo('xYn_goioev4')">
+  <img loading="lazy" onerror="this.src='https://img.youtube.com/vi/xYn_goioev4/hqdefault.jpg'" src="https://img.youtube.com/vi/xYn_goioev4/maxresdefault.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;"/>
+  <div class="play-overlay"><span class="play-btn">Play Video</span></div>
+</div>
+<h3>The Chromebook Procurement Fraud</h3><p>Exposing procurement irregularities, control gaps, and fraud red flags through a forensic lens. • 2026</p></article></div></div>
+</section>
+<!-- ===== CERTS ===== -->
+<section id="certifications">
+<div class="container">
+<h2 class="section-title animate-on-scroll">Certifications</h2>
+<div class="certs-grid">
+<a class="cert-card animate-on-scroll stagger-1" href="https://drive.google.com/file/d/1PoANsCk7xbwCVNcjGywbKiCgl0aBMoQ0/view?usp=drive_link" rel="noopener" target="_blank">
+<h3>Treasurer Certificate</h3>
+<span class="cert-issuer">VIRAL HIMASI</span>
+</a>
+<a class="cert-card animate-on-scroll stagger-2" href="https://drive.google.com/file/d/1yHDjO39_wMeuXO36IFRmq2TQ8uNGzKBd/view?usp=drive_link" rel="noopener" target="_blank">
+<h3>Kuliah Praktisi Certificate</h3>
+<span class="cert-issuer">BLU</span>
+</a>
+<a class="cert-card animate-on-scroll stagger-3" href="https://drive.google.com/file/d/1tY-qwNoZnqA4xD0mJV_9Mq4bayS5ZSxm/view?usp=drive_link" rel="noopener" target="_blank">
+<h3>Speak Brave, Win Your Career Certificate</h3>
+<span class="cert-issuer">Brofesional</span>
+</a>
+<a class="cert-card animate-on-scroll stagger-4" href="https://drive.google.com/file/d/1du-7x-a_8bj3N9t9P0HGmze0frUgTisd/view?usp=drive_link" rel="noopener" target="_blank">
+<h3>Career Insight Certificate</h3>
+<span class="cert-issuer">Jago Akuntansi</span>
+</a>
+<a class="cert-card animate-on-scroll stagger-5" href="https://drive.google.com/file/d/13AjgN3znj8YM4pvUQxhAhgP-F5My8lxB/view?usp=drive_link" rel="noopener" target="_blank">
+<h3>Seminar Certificate</h3>
+<span class="cert-issuer">MarkPlus Institute</span>
+</a>
+<a class="cert-card animate-on-scroll stagger-1" href="https://drive.google.com/file/d/1ZfTa9u2o7rr6TCdi2daVkgcDZ8qHDe_n/view?usp=drive_link" rel="noopener" target="_blank">
+<h3>Event Staff Certificate</h3>
+<span class="cert-issuer">VFE</span>
+</a>
+<a class="cert-card animate-on-scroll stagger-2" href="https://drive.google.com/file/d/16BsMhIT5MGhu8uMdUwZFNsBUQqi_-6nv/view?usp=drive_link" rel="noopener" target="_blank">
+<h3>Wakoor Sponsorship Certificate</h3>
+<span class="cert-issuer">Veterrunners</span>
+</a>
+</div>
+</div>
+</section>
+<!-- ===== SKILLS ===== -->
+<section id="skills">
+<div class="container">
+<h2 class="section-title animate-on-scroll">Technical Skills</h2>
+<div class="skills-cloud">
+<span class="skill-pill animate-on-scroll stagger-1">Accounting</span>
+<span class="skill-pill animate-on-scroll stagger-2">Audit</span>
+<span class="skill-pill animate-on-scroll stagger-3">Excel</span>
+<span class="skill-pill animate-on-scroll stagger-4">Word</span>
+<span class="skill-pill animate-on-scroll stagger-5">Canva</span>
+<span class="skill-pill animate-on-scroll stagger-6">CapCut</span>
+<span class="skill-pill animate-on-scroll stagger-1">ACL</span>
+<span class="skill-pill animate-on-scroll stagger-2">ATLAS</span>
+</div>
+</div>
+</section>
+<!-- ===== EXPERIENCE HIGHLIGHTS ===== -->
+<section id="experience">
+<div class="container">
+<h2 class="section-title animate-on-scroll">Experience Highlights</h2>
+<div class="grid grid-2">
+<div class="card exp-card animate-on-scroll stagger-1"><span aria-hidden="true" class="exp-icon">📊</span><h3>Budgeting</h3><p>Managed organizational budgets with full transparency, ensuring every rupiah was tracked, allocated, and reported accurately for faculty-level events.</p></div>
+<div class="card exp-card animate-on-scroll stagger-2"><span aria-hidden="true" class="exp-icon">🤝</span><h3>Sponsorship Coordination</h3><p>Secured funding through targeted outreach, maintained partner relationships, and delivered sponsor obligations on time and above expectations.</p></div>
+<div class="card exp-card animate-on-scroll stagger-3"><span aria-hidden="true" class="exp-icon">🔍</span><h3>Operational Audit</h3><p>Evaluated internal controls and risk processes during a dedicated audit project, producing recommendations that strengthened governance.</p></div>
+<div class="card exp-card animate-on-scroll stagger-4"><span aria-hidden="true" class="exp-icon">📝</span><h3>Financial Reporting</h3><p>Produced timely financial statements and variance analyses to support leadership decisions and organizational transparency.</p></div>
+<div class="card exp-card animate-on-scroll stagger-5"><span aria-hidden="true" class="exp-icon">📣</span><h3>Publication Management</h3><p>Led content strategy and media outputs as Vice Head of Media, aligning messaging with organizational goals and audience engagement.</p></div>
+<div class="card exp-card animate-on-scroll stagger-6"><span aria-hidden="true" class="exp-icon">💬</span><h3>Communication</h3><p>Bridged finance and stakeholder messaging, translating technical accounting language into accessible updates for diverse audiences.</p></div>
+</div>
+</div>
+</section>
+<!-- ===== CONTACT ===== -->
+<section class="contact-section-big" id="contact">
+<div class="container">
+<div class="contact-card animate-on-scroll">
+<h2>Let's Connect</h2>
+<p>Whether it's about accounting, audits, or campus initiatives—I'd love to hear from you.</p>
+<div class="contact-actions">
+<a class="btn-primary" href="mailto:divaerinadya@gmail.com">Email</a>
+<a class="btn-secondary" href="https://id.linkedin.com/in/diva-erinadya-putri-295ab4385" rel="noopener" target="_blank">LinkedIn</a>
+<a class="btn-secondary" href="https://drive.google.com/drive/folders/1OT3UWC4q5fnldY5uJBi2kv8aDlPfnU99" rel="noopener" target="_blank">Resume</a>
+</div>
+</div>
+</div>
+</section>
+<footer><div class="container"><p>Every step is a chance to learn, grow, and keep moving.</p></div></footer>
+<script>
+ document.documentElement.setAttribute('data-theme','light');
+ const nav = document.getElementById('mainNav');
+ let lastScrollY = window.scrollY;
+ function onScroll(){
+ const currentScrollY = window.scrollY;
+   if(currentScrollY > 40){
+     nav.classList.add('scrolled');
+   } else {
+     nav.classList.remove('scrolled');
+     nav.classList.remove('nav-hidden');
+   }
+   if(currentScrollY > lastScrollY && currentScrollY > 80){
+     // scrolling down
+     nav.classList.add('nav-hidden');
+   } else if(currentScrollY < lastScrollY){
+     // scrolling up
+ nav.classList.remove('nav-hidden');
+   }
+   lastScrollY = currentScrollY;
+ }
+ window.addEventListener('scroll', onScroll, { passive:true });
+ const observer = new IntersectionObserver((entries) => {
+   entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+ }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+ document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+ const revealBtn = document.getElementById('revealBtn');
+ const contactDetails = document.getElementById('contactDetails');
+ revealBtn.addEventListener('click', () => {
+   const isOpen = contactDetails.classList.toggle('revealed');
+   revealBtn.setAttribute('aria-expanded', isOpen);
+   revealBtn.innerHTML = isOpen ? '<span>🙈 Hide Contact</span>' : '<span>✨ Click to Reveal Contact</span>';
+ });
+ function openModal(id){
+   document.getElementById(id).classList.add('open');
+   document.body.style.overflow = 'hidden';
+ }
+ function closeModal(id){
+   document.getElementById(id).classList.remove('open');
+   document.body.style.overflow = '';
+ }
+ document.querySelectorAll('.modal-overlay').forEach(overlay => {
+   overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(overlay.id); });
+ });
+ document.addEventListener('keydown', (e) => {
+   if(e.key === 'Escape'){
+     document.querySelectorAll('.modal-overlay.open').forEach(m => {
+       m.classList.remove('open');
+       document.body.style.overflow = '';
+     });
+   }
+ });
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   document.querySelectorAll('.animate-on-scroll').forEach(el => el.classList.add('visible'));
+ }
+ function openVideo(id){
+   const m = document.getElementById('videoModal');
+   document.getElementById('videoFrame').innerHTML = `<iframe width="100%" style="aspect-ratio:16/9;border:none;border-radius:20px" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0"></iframe>`;
+   m.classList.add('open');
+   document.body.style.overflow = 'hidden';
+ }
+ function closeVideo(){
+   document.getElementById('videoFrame').innerHTML = '';
+   document.getElementById('videoModal').classList.remove('open');
+   document.body.style.overflow = '';
+ }
+ document.addEventListener('DOMContentLoaded', () => {
+   const vm = document.getElementById('videoModal');
+   if(vm) vm.addEventListener('click', e => { if(e.target.id === 'videoModal') closeVideo(); });
+ });
+</script>
+
+<div class="modal-overlay" id="videoModal"><div class="modal-content" style="max-width:1000px">
+<button class="modal-close" onclick="closeVideo()">✕</button>
+<div id="videoFrame"></div></div></div></body>
+</html>
